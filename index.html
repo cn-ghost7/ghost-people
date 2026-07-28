@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ghost People · HR at Ghost Lab7</title>
+<meta name="description" content="The HR hub of Ghost Lab7: vision, org chart, career track, deliverables and tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070707; --panel:#120C1D; --panel-2:#1C1330; --elevated:#2A1D46;
+    --border:#3B2E5C; --border-soft:#241B3B;
+    --ink:#FFFFFF; --muted:#B8B0D6; --faint:#8A82A0; --grey:#727376;
+    --gold:#F5AB1C; --gold-hi:#F8C155; --gold-deep:#DE970A;
+    --purple:#42206A; --purple-lift:#7B52AA; --lav:#BB95E7;
+    --good:#10B981;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+    --disp:"Manrope","Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono","Fira Code",Menlo,monospace;
+    --sh-sm:0 1px 2px rgba(0,0,0,.4); --sh-md:0 8px 28px rgba(0,0,0,.45);
+    --r:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1200px 600px at 78% -8%,rgba(66,32,106,.28),transparent 60%),
+      radial-gradient(900px 500px at 0% 100%,rgba(66,32,106,.16),transparent 55%)}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(245,171,28,.28)}
+  .wrap{display:grid;grid-template-columns:272px 1fr;min-height:100dvh}
+
+  .side{position:sticky;top:0;align-self:start;height:100dvh;overflow-y:auto;
+    background:linear-gradient(180deg,rgba(28,19,48,.6),rgba(7,7,7,.4));
+    border-right:1px solid var(--border-soft);padding:28px 22px;display:flex;flex-direction:column;gap:24px;
+    backdrop-filter:blur(6px)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:40px;height:40px;flex:none}
+  .brand .nm{font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.1}
+  .brand .sb{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.2em;text-transform:uppercase}
+  .period{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:rgba(42,29,70,.35)}
+  .period .lab{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .period .cur{display:flex;align-items:center;gap:9px;margin-top:5px}
+  .period .cur b{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.01em}
+  .period .cur .tag{font-family:var(--mono);font-size:10px;color:var(--gold);border:1px solid rgba(245,171,28,.35);border-radius:999px;padding:2px 7px}
+  .period .nxt{margin-top:8px;font-size:11.5px;color:var(--faint)}
+  .period .nxt em{font-style:normal;color:var(--muted)}
+  nav{display:flex;flex-direction:column;gap:1px}
+  nav a{padding:8px 11px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;transition:background .15s,color .15s}
+  nav a:hover,nav a:focus-visible{background:rgba(66,32,106,.4);color:#fff;outline:none}
+  nav a .n{font-family:var(--mono);font-size:11px;color:var(--faint);width:16px}
+  nav a:hover .n{color:var(--gold)}
+  .side-foot{margin-top:auto;font-size:12px;color:var(--faint);border-top:1px solid var(--border-soft);padding-top:16px;line-height:1.5}
+  .side-foot a{color:var(--lav);font-weight:600}
+
+  main{min-width:0}
+  .inner{max-width:1000px;margin:0 auto;padding:40px 48px 96px}
+  .hero{padding:14px 0 6px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font-family:var(--disp);font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:.3em 0 .32em;text-wrap:balance;font-weight:800}
+  h1 .hl{color:var(--gold)}
+  .lede{font-size:19px;color:var(--muted);max-width:60ch;text-wrap:pretty}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;background:rgba(42,29,70,.5);color:var(--lav);border:1px solid var(--border)}
+  .chip.live{color:var(--good);border-color:rgba(16,185,129,.4);background:transparent}
+  .chip.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:7px;vertical-align:middle;box-shadow:0 0 8px var(--good)}
+
+  section{padding-top:56px;scroll-margin-top:24px}
+  .h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:0 0 5px;display:flex;align-items:center;gap:12px}
+  .h2 .no{color:var(--gold)}
+  .h2::after{content:"";flex:1;height:1px;background:var(--border-soft)}
+  .h2sub{font-family:var(--disp);font-size:26px;font-weight:750;letter-spacing:-.02em;margin:.1em 0 1.1em;text-wrap:balance}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--r);padding:19px;box-shadow:var(--sh-sm);display:flex;flex-direction:column;gap:6px;transition:transform .25s cubic-bezier(.4,0,.2,1),border-color .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-3px);border-color:var(--purple-lift);box-shadow:var(--sh-md)}
+  .card .k{font-family:var(--mono);font-size:10.5px;color:var(--gold-deep);letter-spacing:.08em;text-transform:uppercase}
+  .card h3{font-family:var(--disp);margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .card .go{margin-top:5px;font-size:13px;font-weight:600;color:var(--lav);display:inline-flex;align-items:center;gap:6px}
+  .card .go svg{transition:transform .2s}
+  .card:hover .go svg{transform:translateX(4px)}
+  .card.tool{background:linear-gradient(158deg,var(--panel-2),var(--panel))}
+  a.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .note{background:linear-gradient(158deg,rgba(42,29,70,.5),rgba(18,12,29,.5));border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:11px;padding:15px 18px;font-size:14.5px;color:var(--muted)}
+  .note b{color:#fff}
+  .note .g{color:var(--gold)}
+
+  .ladder{border:1px solid var(--border-soft);border-radius:var(--r);overflow:hidden;background:var(--panel);box-shadow:var(--sh-sm)}
+  .rung{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border-soft)}
+  .rung:last-child{border-bottom:0}
+  .rung .lvl{font-family:var(--disp);font-weight:700;letter-spacing:-.01em}
+  .rung .steps{font-family:var(--mono);font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .rung .band{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rung.red{background:linear-gradient(90deg,rgba(66,32,106,.4),transparent)}
+  .rung.red .lvl{color:var(--lav)}
+
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:10px;width:2px;background:var(--border)}
+  .ti{position:relative;padding:0 0 22px}
+  .ti::before{content:"";position:absolute;left:-28px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+  .ti.on::before{background:var(--gold);box-shadow:0 0 10px rgba(245,171,28,.5)}
+  .ti .d{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em}
+  .ti .t{font-family:var(--disp);font-weight:650;margin:2px 0 2px;font-size:16px}
+  .ti .x{font-size:14px;color:var(--muted)}
+
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px}
+  .person{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--r);padding:17px;box-shadow:var(--sh-sm)}
+  .person .av{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px;margin-bottom:10px;font-family:var(--disp)}
+  .person .nm{font-family:var(--disp);font-weight:700;font-size:15px}
+  .person .ro{font-size:11px;color:var(--gold-deep);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .person .co{font-size:13px;color:var(--muted);line-height:1.5}
+
+  .foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--border-soft);font-size:13px;color:var(--faint);line-height:1.6}
+  .foot a{color:var(--lav);font-weight:600}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr}
+    .side{position:static;height:auto;flex-direction:column;border-right:0;border-bottom:1px solid var(--border-soft);gap:16px}
+    nav{flex-flow:row wrap;gap:4px}
+    nav a{padding:7px 10px}
+    .side-foot{display:none}
+    .inner{padding:28px 22px 76px}
+    .rung{grid-template-columns:96px 1fr;gap:8px}
+    .rung .band{grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <ellipse cx="20" cy="7.5" rx="9" ry="3.1" stroke="#F5AB1C" stroke-width="2.2"/>
+        <path d="M8 34V21a12 12 0 0 1 24 0v13l-4-2.6L24 34l-4-2.6L16 34l-4-2.6L8 34Z" fill="#2A1D46" stroke="#3B2E5C" stroke-width="1.4"/>
+        <circle cx="15.5" cy="21.5" r="2.1" fill="#F5AB1C"/><circle cx="24.5" cy="21.5" r="2.1" fill="#F5AB1C"/>
+      </svg>
+      <div><div class="nm">Ghost People</div><div class="sb">HR · Ghost Lab7</div></div>
+    </div>
+
+    <div class="period">
+      <div class="lab">Period</div>
+      <div class="cur"><b>July 26</b><span class="tag">current</span></div>
+      <div class="nxt"><em>August 26</em> · coming soon · the hub grows month by month</div>
+    </div>
+
+    <nav>
+      <a href="#vision"><span class="n">01</span>Vision</a>
+      <a href="#deliverables"><span class="n">02</span>Deliverables</a>
+      <a href="#org"><span class="n">03</span>Org Chart</a>
+      <a href="#track"><span class="n">04</span>Career & Pay</a>
+      <a href="#consultancy"><span class="n">05</span>Thais Consultancy</a>
+      <a href="#tools"><span class="n">06</span>Tools</a>
+      <a href="#timeline"><span class="n">07</span>Timeline</a>
+      <a href="#people"><span class="n">08</span>Contributors</a>
+      <a href="#next"><span class="n">09</span>Next Steps</a>
+    </nav>
+
+    <div class="side-foot">
+      SOT: <a href="https://github.com/ghost-lab7/gl7-rh">ghost-lab7/gl7-rh</a><br>
+      Ghost's first structured investment in HR.
+    </div>
+  </aside>
+
+  <main>
+    <div class="inner">
+      <header class="hero">
+        <div class="eyebrow">HR Consultancy · July 2026</div>
+        <h1>Ghost's <span class="hl">People</span> function, built for real.</h1>
+        <p class="lede">Ghost People brings the vision, the target org chart, the career track, the contracts, the numbers and the tools of Ghost's HR into one place - evolving with Thais and the team, month by month.</p>
+        <div class="chips">
+          <span class="chip live">3 of Thais's deliverables ready</span>
+          <span class="chip">Thais Muniz consultancy</span>
+          <span class="chip">PJ MEI model</span>
+          <span class="chip">Goal: R$100k/month agency</span>
+        </div>
+      </header>
+
+      <section id="vision">
+        <div class="h2"><span class="no">01</span>Why</div>
+        <div class="h2sub">The vision guiding the function</div>
+        <div class="note"><b>North star:</b> a team able to sustain a <span class="g">R$100k/month</span> agency, freeing Thiago to step back from operations (today he holds ~11 seats) toward being a 100% owner/investor. Seats, not names. The whole human. A culture people are proud of.</div>
+        <div class="grid" style="margin-top:14px">
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/visao-rh-thiago.md"><span class="k">Core doc</span><h3>Thiago's E2E Vision</h3><p>Philosophy, BSC, stepping back, holistic view, Ghost Academy.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/bsc-rh.md"><span class="k">Strategy</span><h3>HR × Finance</h3><p>The People perspective, formalized and tied to the plan.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/setor-rh.md"><span class="k">Blueprint</span><h3>The HR Function</h3><p>HR functions modeled on Thais's own service structure.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+        </div>
+      </section>
+
+      <section id="deliverables">
+        <div class="h2"><span class="no">02</span>Deliverables</div>
+        <div class="h2sub">What Thais asked for - all 3, ready</div>
+        <div class="grid">
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/cargos-rotinas.md"><span class="k">Deliverable 1 + 3</span><h3>Roles & Routines</h3><p>Every seat (current and future) + the routines of each.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/trilha-carreira.md"><span class="k">Deliverable 2</span><h3>Career & Pay</h3><p>The Trainee → Red ladder (+R$300 steps). Numbers in the Sheet.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/pra-call-thais-2026-07-28.md"><span class="k">For today's call</span><h3>Call Pack</h3><p>Consolidated summary of the 3 deliverables + talking points.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/minuta-contrato-equipe.md"><span class="k">Legal</span><h3>Contract + NDA</h3><p>PJ MEI contract + NDA in a single template (sanitized).</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/onboarding-form-spec.md"><span class="k">Onboarding</span><h3>Admission Form</h3><p>Field spec: CPF, ID, birthday, shirt size, bank details.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/financeiro-organograma.md"><span class="k">Finance</span><h3>Cost + Projection</h3><p>Cost per seat and the path to the R$100k agency.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+        </div>
+      </section>
+
+      <section id="org">
+        <div class="h2"><span class="no">03</span>Structure</div>
+        <div class="h2sub">Target org chart, in the third person</div>
+        <div class="note" style="margin-bottom:14px"><b>Board / BOARD7</b> → <b>C-level</b> (CEO/CTO · COO · CFO/FIN · CPO/HR · CBO · CMO · PMO7) → <b>Operations / SQUAD7</b>. Three business units: Agency · Ghost Academy · Coder House.</div>
+        <div class="grid">
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/organograma-alvo.md"><span class="k">Target</span><h3>Target Org Chart</h3><p>Board → C-level → Operations + the founder step-back playbook.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/template-cargo-micro.md"><span class="k">Tool</span><h3>Micro Role Template</h3><p>5W2H + RACI + time-block + KPIs + track, seat by seat.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/conselho-board7.md"><span class="k">Initiative</span><h3>The Board · BOARD7</h3><p>Hybrid human + AI board. "Call the board" audits decisions.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+        </div>
+      </section>
+
+      <section id="track">
+        <div class="h2"><span class="no">04</span>Career</div>
+        <div class="h2sub">The ladder · +R$300 per step</div>
+        <div class="ladder">
+          <div class="rung"><span class="lvl">Trainee</span><span class="steps">1,500 · 1,800</span><span class="band">R$1,500-1,800</span></div>
+          <div class="rung"><span class="lvl">Junior</span><span class="steps">2,100 · 2,400 · 2,700</span><span class="band">R$2,100-2,700</span></div>
+          <div class="rung"><span class="lvl">Mid</span><span class="steps">3,000 · 3,300 · 3,600 · 3,900</span><span class="band">R$3,000-3,900</span></div>
+          <div class="rung"><span class="lvl">Senior</span><span class="steps">4,200 · 4,500 · 4,800 · 5,000</span><span class="band">R$4,200-5,000</span></div>
+          <div class="rung red"><span class="lvl">Red</span><span class="steps">GL7 senior core · leadership</span><span class="band">R$4-5k+ commission</span></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--faint);margin-top:12px">Promotion by number of managed accounts + delivery. Commission by results on the seats that move the needle. Individual real numbers live in the <a href="https://docs.google.com/spreadsheets/d/1ekp-L8jU5STo9qS2Tk5piC0Ls353fnO_QeUczIx7eAk/edit" style="color:var(--lav);font-weight:600">private Sheet</a>.</p>
+      </section>
+
+      <section id="consultancy">
+        <div class="h2"><span class="no">05</span>Partnership</div>
+        <div class="h2sub">The Thais Muniz consultancy</div>
+        <div class="grid">
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/consultoria-thais.md"><span class="k">Scope</span><h3>Thais Consultancy</h3><p>3 pillars (Roles&Pay · Tracks · IDP) + recruiting. Tue 5pm.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/blob/main/docs/vagas.md"><span class="k">Recruiting</span><h3>Roles & Candidates</h3><p>Growth (Lucas approved) + AI Developer.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card" href="https://github.com/ghost-lab7/gl7-rh/tree/main/audios-transcritos"><span class="k">Context</span><h3>Calls & Audio</h3><p>5 Fathom calls + 14 transcribed voice notes.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+        </div>
+      </section>
+
+      <section id="tools">
+        <div class="h2"><span class="no">06</span>Tools</div>
+        <div class="h2sub">What's already live</div>
+        <div class="grid">
+          <a class="card tool" href="https://docs.google.com/spreadsheets/d/1ekp-L8jU5STo9qS2Tk5piC0Ls353fnO_QeUczIx7eAk/edit"><span class="k">Google Sheet · private</span><h3>Control (Ghost People)</h3><p>Real payroll · Career · Progression · Offboarding.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card tool" href="https://tally.so/r/NpvYpQ"><span class="k">Tally · live</span><h3>Onboarding Form</h3><p>48 admission/compliance fields. Ready to use.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card tool" href="https://docs.google.com/document/d/1mSm3B8pPpNqwmc4CdVM4mn5GXCyaeUq-W4Bz88wGfho/edit"><span class="k">Drive</span><h3>Gupy Library</h3><p>~110 HR materials indexed + archived.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card tool" href="https://github.com/ghost-lab7/gl7-rh/blob/main/data/ghost-people-schema.md"><span class="k">Data</span><h3>Ghost People DB</h3><p>People SOT schema (future Supabase).</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card tool" href="https://github.com/ghost-lab7/gl7-rh/issues"><span class="k">GitHub</span><h3>HR Issues</h3><p>What's open, tracked as Issues.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+          <a class="card tool" href="https://github.com/ghost-lab7/gl7-rh/blob/main/CHEATSHEET.md"><span class="k">Reference</span><h3>Cheatsheet</h3><p>The whole function on one page.</p><span class="go">Open <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a>
+        </div>
+      </section>
+
+      <section id="timeline">
+        <div class="h2"><span class="no">07</span>Timeline</div>
+        <div class="h2sub">July 26 · the project journey</div>
+        <div class="tl">
+          <div class="ti on"><div class="d">JUL 02-14</div><div class="t">Consultancy signed + scope</div><div class="x">Thais Muniz partnership · 3 pillars defined · Tuesdays 5pm cadence.</div></div>
+          <div class="ti on"><div class="d">JUL 15-27</div><div class="t">Recruiting + candidates</div><div class="x">Growth and AI Developer roles · interviews · Lucas approved.</div></div>
+          <div class="ti on"><div class="d">JUL 28</div><div class="t">Ghost People function created</div><div class="x">gl7-rh repo · target org chart · career ladder · BOARD7 · finance.</div></div>
+          <div class="ti on"><div class="d">JUL 28</div><div class="t">Real numbers + tools</div><div class="x">Control Sheet · onboarding form · Gupy library.</div></div>
+          <div class="ti"><div class="d">NEXT</div><div class="t">Call with Thais</div><div class="x">Validate the ladder · contract template · kick off IDP (Celso).</div></div>
+        </div>
+      </section>
+
+      <section id="people">
+        <div class="h2"><span class="no">08</span>Team</div>
+        <div class="h2sub">Each player's contribution</div>
+        <div class="people">
+          <div class="person"><div class="av" style="background:#42206A">TD</div><div class="nm">Thiago Dam</div><div class="ro">CEO · Vision</div><div class="co">E2E vision, direction, seat design, decisions.</div></div>
+          <div class="person"><div class="av" style="background:#7B52AA">TM</div><div class="nm">Thais Muniz</div><div class="ro">HR Consultancy</div><div class="co">Recruiting, roles, tracks, IDP, risk assessment.</div></div>
+          <div class="person"><div class="av" style="background:#DE970A">RÔ</div><div class="nm">Rô · MARVEE</div><div class="ro">Finance</div><div class="co">Real numbers, payroll, back-office (BPO + accounting).</div></div>
+          <div class="person"><div class="av" style="background:#10B981">CN</div><div class="nm">Celso</div><div class="ro">Red · Performance</div><div class="co">Head of Performance · traffic and growth.</div></div>
+          <div class="person"><div class="av" style="background:#BB4B7A">CT</div><div class="nm">Carol</div><div class="ro">Red · Content</div><div class="co">Head of Content · content, social, design.</div></div>
+          <div class="person"><div class="av" style="background:#5E4D83">MF</div><div class="nm">Mafe</div><div class="ro">Junior · Social</div><div class="co">Social Media + production and design support.</div></div>
+          <div class="person"><div class="av" style="background:#2A1D46">CL</div><div class="nm">Claudinho</div><div class="ro">Virtual CTO · Claude</div><div class="co">Structuring, orchestration, docs, automation, BOARD7.</div></div>
+        </div>
+      </section>
+
+      <section id="next">
+        <div class="h2"><span class="no">09</span>Next Steps</div>
+        <div class="h2sub">What stays open</div>
+        <div class="grid">
+          <div class="card"><span class="k">Thais</span><h3>Validate & IDP</h3><p>Validate the ladder + contract template · kick off the IDP pilot (Celso).</p></div>
+          <div class="card"><span class="k">Internal</span><h3>Move to Supabase</h3><p>Sheet → Ghost People DB (smart SOT).</p></div>
+          <div class="card"><span class="k">Culture</span><h3>Strike system</h3><p>Operationalize Yellow → Red Flag (the accountability gap).</p></div>
+          <div class="card"><span class="k">Open</span><h3>Branded levels</h3><p>Evolve the standard names into GL7-branded tiers.</p></div>
+        </div>
+      </section>
+
+      <div class="foot">
+        Ghost People · HR at Ghost Lab7 · July 2026 · SOT <a href="https://github.com/ghost-lab7/gl7-rh">ghost-lab7/gl7-rh</a> · culture in Notion (HR · People Growth) · orchestrated by Claudinho (virtual CTO).
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
