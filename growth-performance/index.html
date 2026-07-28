@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg">
+<title>Ghost People · Setor Growth & Performance — Cargos & Rotinas</title>
+<style>
+  :root{
+    --dark-purple:#2A1D48; --gold:#F5AB1C; --purple:#4220AA;
+    --ground:#120C24; --ground2:#1A1136; --surface:#221646; --surface2:#2A1D48; --surface3:#31235A;
+    --line:#3A2C63; --line2:#4A3A7A;
+    --txt:#F2EFFB; --mut:#A79FCB; --p1:#4C63D9; --p2:#F5872B; --p3:#8B4FD1; --good:#34D399;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1100px 600px at 82% -6%,rgba(66,32,170,.30),transparent 58%),var(--ground);
+    color:var(--txt);font-family:var(--font);line-height:1.55;padding:0 0 70px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .eyebrow{color:var(--gold);font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+  header{padding:42px 0 18px;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.02em;margin:10px 0 8px;line-height:1.05}
+  h1 .g{color:var(--gold)}
+  .lead{color:var(--mut);font-size:1.05rem;max-width:70ch}
+  .wordmark{float:right;font-weight:800;letter-spacing:-.01em;color:var(--mut);font-size:.9rem;margin-top:6px}
+  .wordmark b{color:var(--txt)}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--surface)}
+  .stat .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .stat .v{font-size:1.05rem;font-weight:700;margin-top:3px}
+  .sec{padding:34px 0;border-bottom:1px solid var(--line)}
+  .sec-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  h2{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:6px}
+  .sec-intro{color:var(--mut);max-width:74ch;margin-bottom:18px}
+  /* timeblock */
+  .tb{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .tb .row{display:contents}
+  .tb .t{font-family:var(--mono);font-size:.82rem;color:var(--mut);padding:13px 14px;background:var(--ground2);border-top:1px solid var(--line);display:flex;align-items:center}
+  .tb .b{padding:12px 16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font-weight:600}
+  .tb .row:first-child .t,.tb .row:first-child .b{border-top:0}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .tag{font-family:var(--mono);font-size:.62rem;padding:2px 7px;border-radius:5px;font-weight:700;letter-spacing:.05em}
+  .b small{color:var(--mut);font-weight:400;font-size:.86rem}
+  /* trilha table */
+  table{width:100%;border-collapse:collapse;font-size:.92rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--surface2)}
+  tr:last-child td{border-bottom:0}
+  td.mono{font-family:var(--mono);color:var(--mut)}
+  .lvl{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+  .b3{width:9px;height:9px;border-radius:3px;display:inline-block}
+  /* areas */
+  .area{margin:22px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(34,22,70,.6),rgba(26,17,54,.35))}
+  .area-h{padding:16px 20px;background:var(--surface2);border-bottom:1px solid var(--line)}
+  .area-h h3{font-size:1.18rem;display:flex;align-items:center;gap:10px}
+  .area-h .num{font-family:var(--mono);color:var(--gold);font-size:.85rem}
+  .area-h p{color:var(--mut);font-size:.9rem;margin-top:4px}
+  .cargos{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  details.cargo{border:1px solid var(--line2);border-radius:11px;background:var(--surface);overflow:hidden}
+  details.cargo>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  details.cargo>summary::-webkit-details-marker{display:none}
+  .cargo .cn{font-weight:700;font-size:1rem}
+  .badge{font-family:var(--mono);font-size:.62rem;padding:3px 8px;border-radius:6px;font-weight:700;letter-spacing:.04em}
+  .b-trn{background:rgba(131,115,166,.25);color:#C9BEF5} .b-jr{background:rgba(114,97,149,.3);color:#C9BEF5}
+  .b-pl{background:rgba(123,82,170,.3);color:#D8C4F5} .b-sr{background:rgba(66,32,106,.5);color:#C9BEF5;border:1px solid var(--purple)}
+  .b-head{background:rgba(245,171,28,.16);color:var(--gold);border:1px solid var(--gold)}
+  .faixa{margin-left:auto;font-family:var(--mono);font-size:.8rem;color:var(--mut)}
+  .cargo .body{padding:2px 16px 16px;border-top:1px solid var(--line);color:#DAD3F2;font-size:.92rem}
+  .cargo .body dl{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;margin-top:12px}
+  .cargo .body dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding-top:2px}
+  .cargo .body dd{color:#DAD3F2}
+  .hot{color:var(--gold);font-weight:700;font-size:.72rem;font-family:var(--mono)}
+  .note{background:rgba(245,171,28,.08);border:1px solid rgba(245,171,28,.3);border-radius:12px;padding:14px 18px;color:#EDE8F8;font-size:.92rem;margin-top:20px}
+  .foot{color:var(--mut);font-size:.82rem;padding-top:24px}
+  @media(max-width:640px){.tb{grid-template-columns:88px 1fr}.cargo .body dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="wordmark" href="https://rh.ghostlab7.com.br/" style="text-decoration:none;color:var(--mut)">← Ghost People · <b>GL7</b></a>
+    <div class="eyebrow">Ghost People · Setor</div>
+    <h1>Growth &amp; <span class="g">Performance</span> — cargos &amp; rotinas</h1>
+    <p class="lead">A estrutura do setor: 3 áreas, cada uma com sua trilha de cargos (Trainee → Head), a rotina-base em time-block e os gatilhos objetivos de promoção. Líder: Celso Netto (Red).</p>
+    <div class="stats">
+      <div class="stat"><div class="k">Áreas</div><div class="v">3</div></div>
+      <div class="stat"><div class="k">Trilha</div><div class="v">Trainee → Head</div></div>
+      <div class="stat"><div class="k">Gatilho</div><div class="v">nº de contas + qualidade</div></div>
+      <div class="stat"><div class="k">Vaga aberta</div><div class="v">Trainee de Tráfego</div></div>
+    </div>
+  </header>
+
+  <!-- TIME-BLOCK -->
+  <section class="sec">
+    <div class="sec-tag">01 · Rotina-base</div>
+    <h2>O dia do setor, em time-block.</h2>
+    <p class="sec-intro">A rotina padrão que todo cargo do setor herda (ajustando a profundidade por senioridade). Base da agenda do Celso — segunda a sexta.</p>
+    <div class="tb">
+      <div class="row"><div class="t">10:00–11:00</div><div class="b"><span class="dot" style="background:var(--good)"></span>Abertura <small>START · Ritual + Monitoramento de Contas</small></div></div>
+      <div class="row"><div class="t">11:00–13:00</div><div class="b"><span class="dot" style="background:var(--p1)"></span><span class="tag" style="background:rgba(76,99,217,.25);color:#9DB0FF">P1</span> Intelligence <small>Planejamento · Audit · Tracking · Estratégia · Públicos · KPIs</small></div></div>
+      <div class="row"><div class="t">13:00–14:00</div><div class="b"><span class="dot" style="background:var(--mut)"></span>Almoço</div></div>
+      <div class="row"><div class="t">14:00–17:00</div><div class="b"><span class="dot" style="background:var(--p2)"></span><span class="tag" style="background:rgba(245,135,43,.22);color:#F5A55C">P2</span> Execução &amp; Otimização <small>subir, ajustar, testar</small></div></div>
+      <div class="row"><div class="t">17:00–18:30</div><div class="b"><span class="dot" style="background:var(--p3)"></span><span class="tag" style="background:rgba(139,79,209,.25);color:#C79BF0">P3</span> Analytics &amp; Reporting <small>ler resultado, reportar</small></div></div>
+      <div class="row"><div class="t">18:30</div><div class="b"><span class="dot" style="background:var(--mut)"></span>Fechar o dia</div></div>
+    </div>
+  </section>
+
+  <!-- TRILHA -->
+  <section class="sec">
+    <div class="sec-tag">02 · Trilha & gatilho</div>
+    <h2>A escada é a mesma pras 3 áreas.</h2>
+    <p class="sec-intro">Sobe por <b>número de contas geridas + qualidade de entrega</b> — não por tempo de casa. Faixas na trilha oficial da Ghost (+R$300/degrau). Valores individuais ficam no Sheet privado.</p>
+    <table>
+      <thead><tr><th>Nível</th><th>Faixa</th><th>Gatilho de contas</th><th>Sobe quando</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lvl"><span class="b3" style="background:#8373a6"></span>Trainee</span></td><td class="mono">R$1.5–1.8k</td><td class="mono">até 4 contas</td><td class="mono">domina o operacional com qualidade → Júnior</td></tr>
+        <tr><td><span class="lvl"><span class="b3" style="background:#726195"></span>Júnior</span></td><td class="mono">R$2.1–2.7k</td><td class="mono">até 6 contas</td><td class="mono">gere carteira solo, resultado consistente → Pleno</td></tr>
+        <tr><td><span class="lvl"><span class="b3" style="background:#7b52aa"></span>Pleno</span></td><td class="mono">R$3.0–3.9k</td><td class="mono">6+ contas</td><td class="mono">contas complexas + apoia o time → Sênior</td></tr>
+        <tr><td><span class="lvl"><span class="b3" style="background:#42206a"></span>Sênior</span></td><td class="mono">R$4.2–5.0k</td><td class="mono">liderança técnica</td><td class="mono">dono do padrão da área (teto operacional)</td></tr>
+        <tr><td><span class="lvl"><span class="b3" style="background:#f5ab1c"></span>Head <span class="hot">futuro</span></span></td><td class="mono">liderança + comissão</td><td class="mono">dono da área</td><td class="mono">cargo máximo da área</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- AREAS -->
+  <section class="sec">
+    <div class="sec-tag">03 · As 3 áreas &amp; seus cargos</div>
+    <h2>Cada área, sua trilha de cargos.</h2>
+    <p class="sec-intro">Clique num cargo pra abrir o detalhe (função · objetivo · rotina · ferramentas · KPIs).</p>
+
+    <!-- TRAFEGO -->
+    <div class="area">
+      <div class="area-h"><h3><span class="num">A</span> Gestão de Tráfego</h3><p>Mídia paga multi-cliente (Meta, Google — e futuros LinkedIn/TikTok). Transformar verba em resultado.</p></div>
+      <div class="cargos">
+        <details class="cargo" open><summary><span class="cn">Trainee de Tráfego</span> <span class="badge b-trn">Trainee</span> <span class="hot">● vaga aberta</span><span class="faixa">até 4 contas · R$1.5–1.8k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Apoiar a subida e otimização de campanhas sob supervisão.</dd>
+            <dt>Objetivo</dt><dd>Nenhuma campanha sem olho diário; liberar o gestor sênior.</dd>
+            <dt>Rotina</dt><dd>P2 subir/ajustar · P3 ler painel. Começa com 1–2 contas.</dd>
+            <dt>Ferramentas</dt><dd>Gerenciador Meta, Google Ads, GA4/GTM (leitura), gate anti-erro, naming Method Ghost.</dd>
+            <dt>KPIs</dt><dd>Zero erro de config · CPL/CPA na meta · ritmo de otimização diário.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Gestor de Tráfego Júnior</span> <span class="badge b-jr">Júnior</span><span class="faixa">até 6 contas · R$2.1–2.7k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Gerir carteira pequena ponta a ponta (setup → otimização → report).</dd>
+            <dt>Objetivo</dt><dd>Resultado consistente em contas de menor complexidade.</dd>
+            <dt>Rotina</dt><dd>P1 briefing/contexto · P2 execução · P3 análise + report semanal.</dd>
+            <dt>Ferramentas</dt><dd>Meta + Google, budget control sheet, report WhatsApp config-driven.</dd>
+            <dt>KPIs</dt><dd>ROAS/CPA por conta · ritmo de testes A/B · report no prazo.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Gestor de Tráfego Pleno</span> <span class="badge b-pl">Pleno</span><span class="faixa">6+ contas · R$3.0–3.9k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Contas de maior verba/complexidade + apoio técnico aos juniores.</dd>
+            <dt>Objetivo</dt><dd>Sustentar as contas que mais pesam no P&amp;L da Agência.</dd>
+            <dt>Rotina</dt><dd>P1 estratégia da conta · P2 execução crítica · P3 anomalia + BI.</dd>
+            <dt>Ferramentas</dt><dd>Dayparting, públicos salvos (MCP), tracking GTM/CAPI, budget split.</dd>
+            <dt>KPIs</dt><dd>CAC/ROAS agregado · saúde de tracking (EMQ) · zero incidente.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Gestor de Tráfego Sênior</span> <span class="badge b-sr">Sênior</span><span class="faixa">liderança técnica · R$4.2–5.0k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Dono técnico do canal; define padrão e audita o time.</dd>
+            <dt>Objetivo</dt><dd>A régua de qualidade escala sem depender do Celso.</dd>
+            <dt>Rotina</dt><dd>P1 planejamento/benchmark · P2 contas-chave · P3 auditoria.</dd>
+            <dt>KPIs</dt><dd>Resultado agregado da área · adesão ao padrão · evolução dos juniores.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Head de Tráfego</span> <span class="badge b-head">Head · futuro</span><span class="faixa">liderança + comissão</span></summary>
+          <div class="body"><dl><dt>Função</dt><dd>Dono da área de mídia paga: estratégia, time, P&amp;L do canal. Cargo máximo da área.</dd></dl></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- GROWTH -->
+    <div class="area">
+      <div class="area-h"><h3><span class="num">B</span> Growth Marketing</h3><p>CRM, fluxos, e-mails e disparos (lifecycle/retenção). Converter e reter o que o tráfego traz. <b>Não inclui conteúdo</b> (conteúdo é do setor da Carol).</p></div>
+      <div class="cargos">
+        <details class="cargo"><summary><span class="cn">Growth Trainee</span> <span class="badge b-trn">Trainee</span><span class="faixa">até 4 contas · R$1.5–1.8k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Apoiar CRM, fluxos e disparos sob supervisão.</dd>
+            <dt>Objetivo</dt><dd>Cobrir o lado lifecycle que hoje fica só com o Celso.</dd>
+            <dt>Rotina</dt><dd>P2 montar/disparar fluxo · P3 ler resultado do funil.</dd>
+            <dt>Ferramentas</dt><dd>CRM/e-mail (SendPulse), automações, GA4, planilhas, IA.</dd>
+            <dt>KPIs</dt><dd>Disparos entregues · leitura correta de métrica de funil.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Analista de Growth</span> <span class="badge b-jr">Júnior</span><span class="faixa">até 6 contas · R$2.1–2.7k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Rodar fluxos de nutrição e réguas de relacionamento ponta a ponta.</dd>
+            <dt>Objetivo</dt><dd>Aumentar conversão e retenção (não só volume).</dd>
+            <dt>Rotina</dt><dd>P1 hipótese · P2 montar fluxo/disparo · P3 análise.</dd>
+            <dt>Ferramentas</dt><dd>CRM, e-mail marketing, segmentação, A/B de fluxo.</dd>
+            <dt>KPIs</dt><dd>Conversão por etapa · open/click/resposta · CPL→CAC.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Growth Pleno</span> <span class="badge b-pl">Pleno</span><span class="faixa">6+ contas · R$3.0–3.9k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Dono do lifecycle de uma carteira; conecta mídia ↔ CRM ↔ conversão.</dd>
+            <dt>Objetivo</dt><dd>Transformar demanda em venda e recorrência (pilar Conversão do Método GHOST).</dd>
+            <dt>Rotina</dt><dd>P1 estratégia de funil/CRM · P2 execução crítica · P3 BI de funil.</dd>
+            <dt>KPIs</dt><dd>CAC/LTV · recompra/retenção · receita por régua.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Growth Lead</span> <span class="badge b-sr">Sênior</span><span class="faixa">liderança técnica · R$4.2–5.0k</span></summary>
+          <div class="body"><dl><dt>Função</dt><dd>Define a estratégia de lifecycle/CRM da área e o padrão de fluxos; mentora o time.</dd><dt>KPIs</dt><dd>Resultado agregado de retenção/conversão · evolução do time.</dd></dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Head de Growth</span> <span class="badge b-head">Head · futuro</span><span class="faixa">liderança + comissão</span></summary>
+          <div class="body"><dl><dt>Função</dt><dd>Dono da área de growth/lifecycle: estratégia, time, resultado. Cargo máximo da área.</dd></dl></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="area">
+      <div class="area-h"><h3><span class="num">C</span> Analytics &amp; BI</h3><p>Tracking, dashboards e a verdade dos números que sustenta as outras duas áreas.</p></div>
+      <div class="cargos">
+        <details class="cargo"><summary><span class="cn">Trainee de Analytics</span> <span class="badge b-trn">Trainee</span><span class="faixa">até 4 contas · R$1.5–1.8k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Apoiar setup de tracking e manutenção de dashboards.</dd>
+            <dt>Objetivo</dt><dd>Todo dado que o time usa é confiável.</dd>
+            <dt>Rotina</dt><dd>P3 núcleo (analytics) + P1 leitura de contexto.</dd>
+            <dt>Ferramentas</dt><dd>GA4, GTM (web + server-side), CAPI, painéis (Sheets/Looker).</dd>
+            <dt>KPIs</dt><dd>Tracking sem furo · dashboards atualizados.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Analista de BI Júnior</span> <span class="badge b-jr">Júnior</span><span class="faixa">até 6 contas · R$2.1–2.7k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Manter tracking multi-cliente + dashboards de CAC/LTV/ROAS.</dd>
+            <dt>Objetivo</dt><dd>Dar visibilidade pra decisão de mídia e growth.</dd>
+            <dt>Rotina</dt><dd>P1 checagem de dados · P3 análise + report.</dd>
+            <dt>Ferramentas</dt><dd>GTM triádico, GA4, integração de fontes, budget control.</dd>
+            <dt>KPIs</dt><dd>Integridade (EMQ) · SLA de report · acurácia.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Analista de BI Pleno</span> <span class="badge b-pl">Pleno</span><span class="faixa">6+ contas · R$3.0–3.9k</span></summary>
+          <div class="body"><dl>
+            <dt>Função</dt><dd>Dono do modelo de dados do setor; tracking avançado + projeções.</dd>
+            <dt>Objetivo</dt><dd>Transformar dado em previsibilidade (rumo a R$100k/mês).</dd>
+            <dt>KPIs</dt><dd>Confiabilidade do dado · qualidade das projeções · adoção dos dashboards.</dd>
+          </dl></div>
+        </details>
+        <details class="cargo"><summary><span class="cn">Head de BI / Data</span> <span class="badge b-head">Head · futuro</span><span class="faixa">liderança + comissão</span></summary>
+          <div class="body"><dl><dt>Função</dt><dd>Dono de dados & tracking do setor: arquitetura (server-side, Supabase, pipelines), time, padrão. Cargo máximo da área.</dd></dl></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="note">🔒 Nenhum valor individual aqui — as faixas seguem a trilha oficial da Ghost (+R$300/degrau). Salário real por pessoa vive no Google Sheet privado + Supabase.</div>
+  </section>
+
+  <div class="wrap foot">
+    Ghost People · Setor Growth &amp; Performance · draft v2 pra consultoria (Thais/Thiago) · Jul 2026 · construído com Ghost Lab7
+  </div>
+</div>
+</body>
+</html>
